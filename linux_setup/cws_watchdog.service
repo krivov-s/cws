@@ -1,0 +1,11 @@
+[Unit]
+Description=CWS watchdog
+After=multi-user.target
+
+[Service]
+Type=simple
+Restart=always
+ExecStart=/bin/bash /srv/cws/linux_setup/cws_watchdog
+
+[Install]
+WantedBy=multi-user.target

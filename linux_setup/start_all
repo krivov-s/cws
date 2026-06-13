@@ -1,0 +1,7 @@
+#!/bin/bash
+sudo systemctl start cws_bot
+sudo systemctl start cws_redis_worker
+sudo systemctl start cws_query_quotes
+sudo systemctl start cws_price_scanner
+sudo systemctl start cws_query_deals
+sudo systemctl start cws_watchdog

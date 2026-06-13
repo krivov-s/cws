@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Советники &#8212; документация cws </title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=362ab14a" />
+    <link rel="stylesheet" type="text/css" href="_static/agogo.css?v=47acb022" />
+    <script src="_static/documentation_options.js?v=372fde1a"></script>
+    <script src="_static/doctools.js?v=888ff710"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/translations.js?v=29b1f277"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="prev" title="Welcome to cws’s documentation!" href="index.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+        <div class="headertitle"><a
+          href="index.html">документация cws </a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="index.html" title="Welcome to cws’s documentation!"
+             accesskey="P">назад</a> |
+          <a href="py-modindex.html" title="Содержание модулей Python"
+             >модули</a> |
+          <a href="genindex.html" title="Алфавитный указатель"
+             accesskey="I">указатель</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-trading.experts.base_expert">
+<span id="id1"></span><h1>Советники<a class="headerlink" href="#module-trading.experts.base_expert" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">trading.experts.base_expert.</span></span><span class="sig-name descname"><span class="pre">BaseExpert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">symbol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">exchange</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UserExchange</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeframe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'D'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">telegram_chat_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">send_info_every_bar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(в Python v3.12)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_decision_process</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(в Python v3.12)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert" title="Link to this definition">¶</a></dt>
+<dd><p>Базовый класс для создания экспертов.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert.FEE_RATE_PRC">
+<span class="sig-name descname"><span class="pre">FEE_RATE_PRC</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" title="(в Python v3.12)"><span class="pre">Decimal</span></a></em><a class="headerlink" href="#trading.experts.base_expert.BaseExpert.FEE_RATE_PRC" title="Link to this definition">¶</a></dt>
+<dd><p>«Ставка комиссии в % (используется в режиме симуляции)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert.ORDER_SIZE_INCR_PRC">
+<span class="sig-name descname"><span class="pre">ORDER_SIZE_INCR_PRC</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" title="(в Python v3.12)"><span class="pre">Decimal</span></a></em><a class="headerlink" href="#trading.experts.base_expert.BaseExpert.ORDER_SIZE_INCR_PRC" title="Link to this definition">¶</a></dt>
+<dd><p>Процент увеличения размера базового ордера с каждым последующим усреднением</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert.TRADE_LONG">
+<span class="sig-name descname"><span class="pre">TRADE_LONG</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(в Python v3.12)"><span class="pre">bool</span></a></em><a class="headerlink" href="#trading.experts.base_expert.BaseExpert.TRADE_LONG" title="Link to this definition">¶</a></dt>
+<dd><p>Торговать LONG (покупки): эксперту разрешено работать с лонгами</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert.TRADE_SHORT">
+<span class="sig-name descname"><span class="pre">TRADE_SHORT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(в Python v3.12)"><span class="pre">bool</span></a></em><a class="headerlink" href="#trading.experts.base_expert.BaseExpert.TRADE_SHORT" title="Link to this definition">¶</a></dt>
+<dd><p>Торговать SHORT (продажи): эксперту разрешено работать с шортами</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert.TRADE_VALUE_PCT">
+<span class="sig-name descname"><span class="pre">TRADE_VALUE_PCT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" title="(в Python v3.12)"><span class="pre">Decimal</span></a></em><a class="headerlink" href="#trading.experts.base_expert.BaseExpert.TRADE_VALUE_PCT" title="Link to this definition">¶</a></dt>
+<dd><p>Процент от выделенного депозита, используемый для открытия позиций</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert.USE_TRAILING_STOP">
+<span class="sig-name descname"><span class="pre">USE_TRAILING_STOP</span></span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert.USE_TRAILING_STOP" title="Link to this definition">¶</a></dt>
+<dd><p>Использовать Trailing Stop</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert.__base_order_sum">
+<span class="sig-name descname"><span class="pre">__base_order_sum</span></span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert.__base_order_sum" title="Link to this definition">¶</a></dt>
+<dd><p>Переменная-буфер для записи логики принятии решения на каждом баре для последующего вывода в лог</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert.__depo">
+<span class="sig-name descname"><span class="pre">__depo</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" title="(в Python v3.12)"><span class="pre">Decimal</span></a></em><a class="headerlink" href="#trading.experts.base_expert.BaseExpert.__depo" title="Link to this definition">¶</a></dt>
+<dd><p>Начальный баланс, который дается эксперту в управление</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">symbol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">exchange</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UserExchange</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeframe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'D'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">telegram_chat_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">send_info_every_bar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(в Python v3.12)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_decision_process</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(в Python v3.12)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Первичная инициализация эксперта</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>symbol</strong> – Символ (торговая пара), на которой будет работать эксперт, в формате BTC/USDT</p></li>
+<li><p><strong>exchange</strong> – Биржа, на которой будут совершаться сделки и откуда будем брать котировки для индикаторов</p></li>
+<li><p><strong>timeframe</strong> – Основной таймфрейм, на котором будет работать эксперт</p></li>
+<li><p><strong>telegram_chat_id</strong> – При установке chat_id в этот чат будут отправляться сообщения о действиях советника</p></li>
+<li><p><strong>send_info_every_bar</strong> – Присылать в телеграм краткую информацию о результатах обработки каждого бара</p></li>
+<li><p><strong>log_decision_process</strong> – протоколировать процесс принятиия решения на каждом баре, если установлен еще и send_info_every_bar - то эта информация будет направляться еще и в телеграм</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert.__open_position">
+<span class="sig-name descname"><span class="pre">__open_position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trade</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Trade</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert.__open_position" title="Link to this definition">¶</a></dt>
+<dd><p>В этот метод прилетает сделка, которая уже была исполнена на бирже (или из режима симуляции)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._accept_trade">
+<span class="sig-name descname"><span class="pre">_accept_trade</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tarde</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Trade</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(в Python v3.12)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._accept_trade" title="Link to this definition">¶</a></dt>
+<dd><p>Метод вызывается после того, как на бирже был исполнен ордер (или в режиме симуляции после того как он
+<em>типа</em> был исполнен на бирже).
+Задача - осуществить коррректный перерасчет позиции и, возможно, <strong>перенос TP/SL</strong> с учетом новых данных
+TODO: доделать перенос TP/SL с учетом перерасчета по совершенному трейду!!!</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>order</strong> (<a class="reference internal" href="#trading.experts.exchange_order.ExchangeOrder" title="trading.experts.exchange_order.ExchangeOrder"><em>ExchangeOrder</em></a>) – информация об ордере, который был исполнен на бирже</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._analyze_bar">
+<span class="sig-name descname"><span class="pre">_analyze_bar</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._analyze_bar" title="Link to this definition">¶</a></dt>
+<dd><p>Метод, анализирующий последний поступивший бар. Бар уже записан в <a class="reference internal" href="#trading.experts.base_expert.BaseExpert.current_bar" title="trading.experts.base_expert.BaseExpert.current_bar"><code class="xref py py-attr docutils literal notranslate"><span class="pre">current_bar</span></code></a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._calculate_indicators">
+<span class="sig-name descname"><span class="pre">_calculate_indicators</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(в Python v3.12)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._calculate_indicators" title="Link to this definition">¶</a></dt>
+<dd><p>Данный виртуальный метод переопределяется с целью расчета нужных для советника индиктаоров.
+Вызывается после поступления каждого следующего бара.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._check_close_long">
+<span class="sig-name descname"><span class="pre">_check_close_long</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#trading.experts.exchange_order.ExchangeOrder" title="trading.experts.exchange_order.ExchangeOrder"><span class="pre">ExchangeOrder</span></a></span></span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._check_close_long" title="Link to this definition">¶</a></dt>
+<dd><p>Проверить, нужно ли закрывать открытую long-позицию. Если необходимо закрыть позицию - объем д.б. &gt; 0</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Объект - описание с требуемым ордером</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#trading.experts.exchange_order.ExchangeOrder" title="trading.experts.exchange_order.ExchangeOrder">ExchangeOrder</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._check_close_short">
+<span class="sig-name descname"><span class="pre">_check_close_short</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#trading.experts.exchange_order.ExchangeOrder" title="trading.experts.exchange_order.ExchangeOrder"><span class="pre">ExchangeOrder</span></a></span></span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._check_close_short" title="Link to this definition">¶</a></dt>
+<dd><p>Проверить, нужно ли закрывать открытую short-позицию. Если необходимо закрыть позицию - объем д.б. &gt; 0</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Объект - описание с требуемым ордером</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#trading.experts.exchange_order.ExchangeOrder" title="trading.experts.exchange_order.ExchangeOrder">ExchangeOrder</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._check_expert_params">
+<span class="sig-name descname"><span class="pre">_check_expert_params</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._check_expert_params" title="Link to this definition">¶</a></dt>
+<dd><p>Виртуальный метод для проверки корректности настроечных параметров дочернего класса</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._check_open_long">
+<span class="sig-name descname"><span class="pre">_check_open_long</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#trading.experts.exchange_order.ExchangeOrder" title="trading.experts.exchange_order.ExchangeOrder"><span class="pre">ExchangeOrder</span></a></span></span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._check_open_long" title="Link to this definition">¶</a></dt>
+<dd><p>Проверить, нужно ли открывать long-позицию. Если необходимо - объем д.б. &gt; 0</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Объект - описание с требуемым ордером</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#trading.experts.exchange_order.ExchangeOrder" title="trading.experts.exchange_order.ExchangeOrder">ExchangeOrder</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._check_open_short">
+<span class="sig-name descname"><span class="pre">_check_open_short</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#trading.experts.exchange_order.ExchangeOrder" title="trading.experts.exchange_order.ExchangeOrder"><span class="pre">ExchangeOrder</span></a></span></span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._check_open_short" title="Link to this definition">¶</a></dt>
+<dd><p>Проверить, нужно ли открывать short-позицию. Если необходимо - объем д.б. &gt; 0</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Объект - описание с требуемым ордером</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#trading.experts.exchange_order.ExchangeOrder" title="trading.experts.exchange_order.ExchangeOrder">ExchangeOrder</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._check_same_candles">
+<span class="sig-name descname"><span class="pre">_check_same_candles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">candle_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(в Python v3.12)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">candle_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(в Python v3.12)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(в Python v3.12)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._check_same_candles" title="Link to this definition">¶</a></dt>
+<dd><p>Проверка, что candle_count последовательных свечей одного и того же типа candle_type
+Если candle_count == 0 - проверка не осуществляется
+:param candle_count:
+:param candle_type:
+:return:</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._check_trades_on_exchange">
+<span class="sig-name descname"><span class="pre">_check_trades_on_exchange</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._check_trades_on_exchange" title="Link to this definition">¶</a></dt>
+<dd><p>Получение информации с биржи об исполненных ордерах. Отсюда должен быть вызван self.__accept_trade(trade)
+чтобы обработать ордер, пересчитать позицию и скорректировать текущие ордера</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._generate_trade">
+<span class="sig-name descname"><span class="pre">_generate_trade</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#trading.experts.exchange_order.ExchangeOrder" title="trading.experts.exchange_order.ExchangeOrder"><span class="pre">ExchangeOrder</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._generate_trade" title="Link to this definition">¶</a></dt>
+<dd><p>В зависимости от режима работа метод или отправит ордер на биржу или нет.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._get_bar">
+<span class="sig-name descname"><span class="pre">_get_bar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bar_num</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(в Python v3.12)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#trading.experts.base.Bar" title="trading.experts.base.Bar"><span class="pre">Bar</span></a></span></span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._get_bar" title="Link to this definition">¶</a></dt>
+<dd><p>Возвращает бар (объект Bar) с требуемым номером (0 - текущий)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bar_num</strong> – номер бара, 0 - текущий, 1 - предыдущий и т.д.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>бар</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#trading.experts.base.Bar" title="trading.experts.base.Bar">Bar</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._on_after_analyze_bar">
+<span class="sig-name descname"><span class="pre">_on_after_analyze_bar</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._on_after_analyze_bar" title="Link to this definition">¶</a></dt>
+<dd><p>Метод вызывается после завершения обработки бара (при завершении метода <a class="reference internal" href="#trading.experts.base_expert.BaseExpert._analyze_bar" title="trading.experts.base_expert.BaseExpert._analyze_bar"><code class="xref py py-meth docutils literal notranslate"><span class="pre">_analyze_bar()</span></code></a>)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._on_before_analyze_bar">
+<span class="sig-name descname"><span class="pre">_on_before_analyze_bar</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._on_before_analyze_bar" title="Link to this definition">¶</a></dt>
+<dd><p>Метод вызывается в самом начале обработки бара (на старте метода <a class="reference internal" href="#trading.experts.base_expert.BaseExpert._analyze_bar" title="trading.experts.base_expert.BaseExpert._analyze_bar"><code class="xref py py-meth docutils literal notranslate"><span class="pre">_analyze_bar()</span></code></a>).
+<a class="reference internal" href="#trading.experts.base_expert.BaseExpert.current_bar" title="trading.experts.base_expert.BaseExpert.current_bar"><code class="xref py py-attr docutils literal notranslate"><span class="pre">current_bar</span></code></a> уже сформирован.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._on_process_intermediate_kline">
+<span class="sig-name descname"><span class="pre">_on_process_intermediate_kline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">op</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" title="(в Python v3.12)"><span class="pre">Decimal</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">hi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" title="(в Python v3.12)"><span class="pre">Decimal</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">lo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" title="(в Python v3.12)"><span class="pre">Decimal</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" title="(в Python v3.12)"><span class="pre">Decimal</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">vol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" title="(в Python v3.12)"><span class="pre">Decimal</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._on_process_intermediate_kline" title="Link to this definition">¶</a></dt>
+<dd><p>Виртуальны метод обработки промежуточных изменений котировки. Переопределяется в дочерних классах
+в случае наличия необходимости обработки промежуточных состояний бара (например - отловить ПАМП и сформировать
+ордер на фиксацию позиции). Метод НЕ ВЫЗЫВАЕТСЯ в момент прихода завершающего тика.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._position">
+<span class="sig-name descname"><span class="pre">_position</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#trading.models.position.Position" title="trading.models.position.Position"><span class="pre">Position</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(в Python v3.12)"><span class="pre">None</span></a></em><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._position" title="Link to this definition">¶</a></dt>
+<dd><p>Позиция, открытая экспертом.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert._send_order_to_exchange">
+<span class="sig-name descname"><span class="pre">_send_order_to_exchange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#trading.experts.exchange_order.ExchangeOrder" title="trading.experts.exchange_order.ExchangeOrder"><span class="pre">ExchangeOrder</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(в Python v3.12)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert._send_order_to_exchange" title="Link to this definition">¶</a></dt>
+<dd><p>Отправка на биржу ордера на исполнение</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert.base_order_sum">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">base_order_sum</span></span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert.base_order_sum" title="Link to this definition">¶</a></dt>
+<dd><p>Сумма базового единичного ордера на открытие позиции или усреднение. При усреднении размер ордера
+каждый раз увеличивается на <a class="reference internal" href="#trading.experts.base_expert.BaseExpert.ORDER_SIZE_INCR_PRC" title="trading.experts.base_expert.BaseExpert.ORDER_SIZE_INCR_PRC"><code class="xref py py-attr docutils literal notranslate"><span class="pre">ORDER_SIZE_INCR_PRC</span></code></a> процентов.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert.current_bar">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">current_bar</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#trading.experts.base.Bar" title="trading.experts.base.Bar"><span class="pre">Bar</span></a></em><a class="headerlink" href="#trading.experts.base_expert.BaseExpert.current_bar" title="Link to this definition">¶</a></dt>
+<dd><p>Текущий бар (наиболее поздний завершенный бар) таймфрейма <a class="reference internal" href="#trading.experts.base_expert.BaseExpert.timeframe" title="trading.experts.base_expert.BaseExpert.timeframe"><code class="xref py py-attr docutils literal notranslate"><span class="pre">timeframe</span></code></a>. Заполняется в методе <code class="xref py py-meth docutils literal notranslate"><span class="pre">df_get_last_index()</span></code>. Тип - <code class="xref py py-class docutils literal notranslate"><span class="pre">Bar</span></code></p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert.have_long">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">have_long</span></span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert.have_long" title="Link to this definition">¶</a></dt>
+<dd><p>Если True - есть текущая открытая длинная позиция</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert.have_short">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">have_short</span></span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert.have_short" title="Link to this definition">¶</a></dt>
+<dd><p>Если True - есть текущая открытая короткая позиция</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert.simulate_mode">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">simulate_mode</span></span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert.simulate_mode" title="Link to this definition">¶</a></dt>
+<dd><p>True, если эксперт находится в режиме симуляции (был вызван метод <code class="xref py py-meth docutils literal notranslate"><span class="pre">simulate()</span></code>)</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trading.experts.base_expert.BaseExpert.timeframe">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">timeframe</span></span><a class="headerlink" href="#trading.experts.base_expert.BaseExpert.timeframe" title="Link to this definition">¶</a></dt>
+<dd><p>Таймфрейм, на котором работает советник</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class" id="module-trading.experts.base">
+<dt class="sig sig-object py" id="trading.experts.base.Bar">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">trading.experts.base.</span></span><span class="sig-name descname"><span class="pre">Bar</span></span><a class="headerlink" href="#trading.experts.base.Bar" title="Link to this definition">¶</a></dt>
+<dd><p>Объект представляет один бар на графике</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base.Bar.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.base.Bar.__init__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base.Bar.get_candle_type">
+<span class="sig-name descname"><span class="pre">get_candle_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">equal_deviation_prc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" title="(в Python v3.12)"><span class="pre">Decimal</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Decimal('0.02')</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#trading.experts.base.Bar.get_candle_type" title="Link to this definition">¶</a></dt>
+<dd><p>Определяет и возвращает тип свечи
+:param equal_deviation_prc: допустимое отклонение от равенства в % (при определении свечи Doji)
+:return:</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.base.Bar.load">
+<span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.base.Bar.load" title="Link to this definition">¶</a></dt>
+<dd><p>Загрузка значения бара из строки датафрейма</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class" id="module-trading.experts.pump_dump">
+<dt class="sig sig-object py" id="trading.experts.pump_dump.ExpPumpDump">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">trading.experts.pump_dump.</span></span><span class="sig-name descname"><span class="pre">ExpPumpDump</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">symbol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">exchange</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UserExchange</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeframe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'5'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">telegram_chat_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">send_info_every_bar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(в Python v3.12)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_decision_process</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(в Python v3.12)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.pump_dump.ExpPumpDump" title="Link to this definition">¶</a></dt>
+<dd><p>Класс эксперта, реализующего алгоритм поиска пампов/дампов и открытия по ним позиций.
+На каждом баре постоянно завешивается ордер на открытие позиции или на TP.</p>
+<p><strong>Ордер на открытие позиции</strong> - на величину +/-PUMP_DUMP_PRC от цены закрытия текущего бара но <strong>при условии</strong>,
+что на последних PUMP_DUMP_BARS не было пампа (для лонга) или дампа (для шорта). Таким образом пытаемся исключить
+короткие сквизы вверх/вниз, на которых входить в позицию невыгодно, поскольку на их откате идет просто компенсация
+выплеска, и потом цена может просто развернуться.</p>
+<p><strong>Ордер на закрытие позиции</strong> - на величину +/-TAKE_PROFIT_1_PCT от стоимости позиции</p>
+<p>В режиме симуляции достижение цены открытия/закрытия позиции анализируется в _on_process_intermediate_kline,
+в реальной торговле - лимтные ордера отработает биржа.</p>
+<p>На каждом следующем баре проверяется, если ордер на открытие не сработал - он пересчитывается
+и передвигается с учетом вновь поступившего бара</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.pump_dump.ExpPumpDump.ORDER_SIZE_INCR_PRC">
+<span class="sig-name descname"><span class="pre">ORDER_SIZE_INCR_PRC</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Decimal</span></em><a class="headerlink" href="#trading.experts.pump_dump.ExpPumpDump.ORDER_SIZE_INCR_PRC" title="Link to this definition">¶</a></dt>
+<dd><p>% увеличения размера ордера при усреднении</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.pump_dump.ExpPumpDump.ORDER_SIZE_PRC">
+<span class="sig-name descname"><span class="pre">ORDER_SIZE_PRC</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Decimal</span></em><a class="headerlink" href="#trading.experts.pump_dump.ExpPumpDump.ORDER_SIZE_PRC" title="Link to this definition">¶</a></dt>
+<dd><p>Базовый размер ордера (% от депо)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.pump_dump.ExpPumpDump.PRICE_CHANGE_AVG_PRC">
+<span class="sig-name descname"><span class="pre">PRICE_CHANGE_AVG_PRC</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Decimal</span></em><a class="headerlink" href="#trading.experts.pump_dump.ExpPumpDump.PRICE_CHANGE_AVG_PRC" title="Link to this definition">¶</a></dt>
+<dd><p>% изменения цены для усреднения позиции</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.pump_dump.ExpPumpDump.PUMP_DUMP_BARS">
+<span class="sig-name descname"><span class="pre">PUMP_DUMP_BARS</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(в Python v3.12)"><span class="pre">int</span></a></em><a class="headerlink" href="#trading.experts.pump_dump.ExpPumpDump.PUMP_DUMP_BARS" title="Link to this definition">¶</a></dt>
+<dd><p>Кол-во баров для определения изм. цены для входа в сделку (pump/dump) <strong>СЧИТАЯ СВЕЧУ, 
+КОТОРАЯ СЕЙЧАС НАЧНЕТ РИСОВАТЬСЯ!!!</strong>. Это важно, поскольку на момент вызова analyze_bar у нас завершилась
+свеча, и должна быть коррекция отложенных ордеров: т.е. срабатывание ордера будет происходить
+на следующей свече! 
+Если изменение цены за PUMP_DUMP_BARS свечей цена изменилась больше/меньше PUMP_DUMP_PRC - считаем что это памп/дамп</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.pump_dump.ExpPumpDump.PUMP_DUMP_PRC">
+<span class="sig-name descname"><span class="pre">PUMP_DUMP_PRC</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Decimal</span></em><a class="headerlink" href="#trading.experts.pump_dump.ExpPumpDump.PUMP_DUMP_PRC" title="Link to this definition">¶</a></dt>
+<dd><p>% изменения цены для входа в сделку (pump/dump). Если изменение цены за PUMP_DUMP_BARS свечей 
+цена изменилась больше/меньше PUMP_DUMP_PRC - считаем что это памп/дамп</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.pump_dump.ExpPumpDump.STOP_LOSS_PCT">
+<span class="sig-name descname"><span class="pre">STOP_LOSS_PCT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Decimal</span></em><a class="headerlink" href="#trading.experts.pump_dump.ExpPumpDump.STOP_LOSS_PCT" title="Link to this definition">¶</a></dt>
+<dd><p>Уровень stop_loss (% от цены открытия позиции)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.pump_dump.ExpPumpDump.TAKE_PROFIT_1_PCT">
+<span class="sig-name descname"><span class="pre">TAKE_PROFIT_1_PCT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Decimal</span></em><a class="headerlink" href="#trading.experts.pump_dump.ExpPumpDump.TAKE_PROFIT_1_PCT" title="Link to this definition">¶</a></dt>
+<dd><p>Уровень 1-го take_profut-а (% от цены открытия позиции)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.pump_dump.ExpPumpDump.TAKE_PROFIT_1_VOLUME_PCT">
+<span class="sig-name descname"><span class="pre">TAKE_PROFIT_1_VOLUME_PCT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Decimal</span></em><a class="headerlink" href="#trading.experts.pump_dump.ExpPumpDump.TAKE_PROFIT_1_VOLUME_PCT" title="Link to this definition">¶</a></dt>
+<dd><p>% от позиции, который должен закрыться по 1-му ТП</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.pump_dump.ExpPumpDump.TAKE_PROFIT_2_PCT">
+<span class="sig-name descname"><span class="pre">TAKE_PROFIT_2_PCT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Decimal</span></em><a class="headerlink" href="#trading.experts.pump_dump.ExpPumpDump.TAKE_PROFIT_2_PCT" title="Link to this definition">¶</a></dt>
+<dd><p>Уровень 2-го take_profut-а (% от цены открытия позиции)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.pump_dump.ExpPumpDump.TAKE_PROFIT_2_VOLUME_PCT">
+<span class="sig-name descname"><span class="pre">TAKE_PROFIT_2_VOLUME_PCT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Decimal</span></em><a class="headerlink" href="#trading.experts.pump_dump.ExpPumpDump.TAKE_PROFIT_2_VOLUME_PCT" title="Link to this definition">¶</a></dt>
+<dd><p>% от ОСТАВШЕЙСЯ позиции, который должен закрыться по 3-му ТП</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.experts.pump_dump.ExpPumpDump.TAKE_PROFIT_3_PCT">
+<span class="sig-name descname"><span class="pre">TAKE_PROFIT_3_PCT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Decimal</span></em><a class="headerlink" href="#trading.experts.pump_dump.ExpPumpDump.TAKE_PROFIT_3_PCT" title="Link to this definition">¶</a></dt>
+<dd><p>Уровень 3-го take_profut-а (% от цены открытия позиции)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.pump_dump.ExpPumpDump.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">symbol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">exchange</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UserExchange</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeframe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'5'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">telegram_chat_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">send_info_every_bar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(в Python v3.12)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_decision_process</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(в Python v3.12)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.pump_dump.ExpPumpDump.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Первичная инициализация эксперта</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>symbol</strong> – Символ (торговая пара), на которой будет работать эксперт, в формате BTC/USDT</p></li>
+<li><p><strong>exchange</strong> – Биржа, на которой будут совершаться сделки и откуда будем брать котировки для индикаторов</p></li>
+<li><p><strong>timeframe</strong> – Основной таймфрейм, на котором будет работать эксперт</p></li>
+<li><p><strong>telegram_chat_id</strong> – При установке chat_id в этот чат будут отправляться сообщения о действиях советника</p></li>
+<li><p><strong>send_info_every_bar</strong> – Присылать в телеграм краткую информацию о результатах обработки каждого бара</p></li>
+<li><p><strong>log_decision_process</strong> – протоколировать процесс принятиия решения на каждом баре, если установлен еще и send_info_every_bar - то эта информация будет направляться еще и в телеграм</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class" id="module-trading.models.position">
+<dt class="sig sig-object py" id="trading.models.position.Position">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">trading.models.position.</span></span><span class="sig-name descname"><span class="pre">Position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#trading.models.position.Position" title="Link to this definition">¶</a></dt>
+<dd><p>Позиция для робота-эксперта
+TODO: нужно увязать это все с существующими объектами core.models.Deal и core.models.Trade. Position - времянка.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.BigAutoField" title="(в Django v4.2)"><em>BigAutoField</em></a>) – Primary key: ID</p></li>
+<li><p><strong>volume</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.DecimalField" title="(в Django v4.2)"><em>DecimalField</em></a>) – <p>Кол-во монет</p>
+<p>Кол-во монет (объем) сделки</p>
+</p></li>
+<li><p><strong>position_type</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.CharField" title="(в Django v4.2)"><em>CharField</em></a>) – <p>Тип позиции</p>
+<p>Тип позиции long/short</p>
+</p></li>
+<li><p><strong>exchange_position_id</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.CharField" title="(в Django v4.2)"><em>CharField</em></a>) – <p>ID позиции на бирже</p>
+<p>Идентификатор позиции на бирже для ее управления через API</p>
+</p></li>
+<li><p><strong>open_time</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.DateTimeField" title="(в Django v4.2)"><em>DateTimeField</em></a>) – Дата открытия позиции</p></li>
+<li><p><strong>open_rate</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.DecimalField" title="(в Django v4.2)"><em>DecimalField</em></a>) – Курс открытия</p></li>
+<li><p><strong>open_fee_value</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.DecimalField" title="(в Django v4.2)"><em>DecimalField</em></a>) – Сумма комиссии за открытие</p></li>
+<li><p><strong>open_trades</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.CharField" title="(в Django v4.2)"><em>CharField</em></a>) – <p>Трейды на открытие</p>
+<p>json с id трейдов на бирже, которыми открывалась данная позиция</p>
+</p></li>
+<li><p><strong>close_time</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.DateTimeField" title="(в Django v4.2)"><em>DateTimeField</em></a>) – Дата закрытия позиции</p></li>
+<li><p><strong>close_rate</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.DecimalField" title="(в Django v4.2)"><em>DecimalField</em></a>) – Курс закрытия</p></li>
+<li><p><strong>close_fee_value</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.DecimalField" title="(в Django v4.2)"><em>DecimalField</em></a>) – Сумма комиссии за закрытия</p></li>
+<li><p><strong>close_trades</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.CharField" title="(в Django v4.2)"><em>CharField</em></a>) – <p>Трейды на закрытие</p>
+<p>json с id трейдов на бирже, которыми закрывалась данная позиция</p>
+</p></li>
+<li><p><strong>pnl</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.DecimalField" title="(в Django v4.2)"><em>DecimalField</em></a>) – PnL</p></li>
+<li><p><strong>source</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.CharField" title="(в Django v4.2)"><em>CharField</em></a>) – <p>Источник</p>
+<p>Откуда в базу пришла сделка (загрузка данных/биржа/ручной ввод/робот и др.)</p>
+</p></li>
+<li><p><strong>creation_time</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.DateTimeField" title="(в Django v4.2)"><em>DateTimeField</em></a>) – Время создания</p></li>
+<li><p><strong>modification_time</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.DateTimeField" title="(в Django v4.2)"><em>DateTimeField</em></a>) – Время изменения</p></li>
+</ul>
+</dd>
+</dl>
+<p>Relationship fields:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>exchange</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.ForeignKey" title="(в Django v4.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ForeignKey</span></code></a> to <code class="xref py py-class docutils literal notranslate"><span class="pre">UserExchange</span></code>) – <p>Биржа (related name: <code class="xref py py-attr docutils literal notranslate"><span class="pre">position</span></code>)</p>
+<p>Биржа, на котором держится позиция</p>
+</p></li>
+<li><p><strong>coin_pair</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.ForeignKey" title="(в Django v4.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ForeignKey</span></code></a> to <code class="xref py py-class docutils literal notranslate"><span class="pre">CoinPair</span></code>) – <p>Торговая пара (related name: <code class="xref py py-attr docutils literal notranslate"><span class="pre">position_coin_pair</span></code>)</p>
+<p>Торговая пара</p>
+</p></li>
+<li><p><strong>open_fee_coin</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.ForeignKey" title="(в Django v4.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ForeignKey</span></code></a> to <code class="xref py py-class docutils literal notranslate"><span class="pre">Coin</span></code>) – Монета комиссии за открытие (related name: <code class="xref py py-attr docutils literal notranslate"><span class="pre">position_coin_fee_open</span></code>)</p></li>
+<li><p><strong>close_fee_coin</strong> (<a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.ForeignKey" title="(в Django v4.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ForeignKey</span></code></a> to <code class="xref py py-class docutils literal notranslate"><span class="pre">Coin</span></code>) – Монета комиссии за закрытия (related name: <code class="xref py py-attr docutils literal notranslate"><span class="pre">position_coin_fee_close</span></code>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py exception">
+<dt class="sig sig-object py" id="trading.models.position.Position.DoesNotExist">
+<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">DoesNotExist</span></span><a class="headerlink" href="#trading.models.position.Position.DoesNotExist" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="trading.models.position.Position.MultipleObjectsReturned">
+<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MultipleObjectsReturned</span></span><a class="headerlink" href="#trading.models.position.Position.MultipleObjectsReturned" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.models.position.Position.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#trading.models.position.Position.__init__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.models.position.Position.close_trades">
+<span class="sig-name descname"><span class="pre">close_trades</span></span><a class="headerlink" href="#trading.models.position.Position.close_trades" title="Link to this definition">¶</a></dt>
+<dd><p>Type: <a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.CharField" title="(в Django v4.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CharField</span></code></a></p>
+<p>Трейды на закрытие</p>
+<p>json с id трейдов на бирже, которыми закрывалась данная позиция</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.models.position.Position.coin_pair">
+<span class="sig-name descname"><span class="pre">coin_pair</span></span><a class="headerlink" href="#trading.models.position.Position.coin_pair" title="Link to this definition">¶</a></dt>
+<dd><p>Type: <a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.ForeignKey" title="(в Django v4.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ForeignKey</span></code></a> to <code class="xref py py-class docutils literal notranslate"><span class="pre">CoinPair</span></code></p>
+<p>Торговая пара (related name: <code class="xref py py-attr docutils literal notranslate"><span class="pre">position_coin_pair</span></code>)</p>
+<p>Торговая пара</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.models.position.Position.exchange">
+<span class="sig-name descname"><span class="pre">exchange</span></span><a class="headerlink" href="#trading.models.position.Position.exchange" title="Link to this definition">¶</a></dt>
+<dd><p>Type: <a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.ForeignKey" title="(в Django v4.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ForeignKey</span></code></a> to <code class="xref py py-class docutils literal notranslate"><span class="pre">UserExchange</span></code></p>
+<p>Биржа (related name: <code class="xref py py-attr docutils literal notranslate"><span class="pre">position</span></code>)</p>
+<p>Биржа, на котором держится позиция</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.models.position.Position.exchange_position_id">
+<span class="sig-name descname"><span class="pre">exchange_position_id</span></span><a class="headerlink" href="#trading.models.position.Position.exchange_position_id" title="Link to this definition">¶</a></dt>
+<dd><p>Type: <a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.CharField" title="(в Django v4.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CharField</span></code></a></p>
+<p>ID позиции на бирже</p>
+<p>Идентификатор позиции на бирже для ее управления через API</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.models.position.Position.open_trades">
+<span class="sig-name descname"><span class="pre">open_trades</span></span><a class="headerlink" href="#trading.models.position.Position.open_trades" title="Link to this definition">¶</a></dt>
+<dd><p>Type: <a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.CharField" title="(в Django v4.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CharField</span></code></a></p>
+<p>Трейды на открытие</p>
+<p>json с id трейдов на бирже, которыми открывалась данная позиция</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.models.position.Position.orders_queue">
+<span class="sig-name descname"><span class="pre">orders_queue</span></span><a class="headerlink" href="#trading.models.position.Position.orders_queue" title="Link to this definition">¶</a></dt>
+<dd><p>Массив с ордерами <a class="reference internal" href="#trading.experts.exchange_order.ExchangeOrder" title="trading.experts.exchange_order.ExchangeOrder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExchangeOrder</span></code></a>, которые должны быть выполнены на бирже</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.models.position.Position.position_type">
+<span class="sig-name descname"><span class="pre">position_type</span></span><a class="headerlink" href="#trading.models.position.Position.position_type" title="Link to this definition">¶</a></dt>
+<dd><p>Type: <a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.CharField" title="(в Django v4.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CharField</span></code></a></p>
+<p>Тип позиции</p>
+<p>Choices:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">long</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">short</span></code></p></li>
+</ul>
+<p>Тип позиции long/short</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.models.position.Position.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#trading.models.position.Position.save" title="Link to this definition">¶</a></dt>
+<dd><p>Save the current instance. Override this in a subclass if you want to
+control the saving process.</p>
+<p>The „force_insert“ and „force_update“ parameters can be used to insist
+that the «save» must be an SQL insert or update (or equivalent for
+non-SQL backends), respectively. Normally, they should not be set.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.models.position.Position.source">
+<span class="sig-name descname"><span class="pre">source</span></span><a class="headerlink" href="#trading.models.position.Position.source" title="Link to this definition">¶</a></dt>
+<dd><p>Type: <a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.CharField" title="(в Django v4.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CharField</span></code></a></p>
+<p>Источник</p>
+<p>Откуда в базу пришла сделка (загрузка данных/биржа/ручной ввод/робот и др.)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trading.models.position.Position.volume">
+<span class="sig-name descname"><span class="pre">volume</span></span><a class="headerlink" href="#trading.models.position.Position.volume" title="Link to this definition">¶</a></dt>
+<dd><p>Type: <a class="reference external" href="https://docs.djangoproject.com/en/stable/ref/models/fields/#django.db.models.DecimalField" title="(в Django v4.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DecimalField</span></code></a></p>
+<p>Кол-во монет</p>
+<p>Кол-во монет (объем) сделки</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class" id="module-trading.experts.exchange_order">
+<dt class="sig sig-object py" id="trading.experts.exchange_order.ExchangeOrder">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">trading.experts.exchange_order.</span></span><span class="sig-name descname"><span class="pre">ExchangeOrder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" title="(в Python v3.12)"><span class="pre">Decimal</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Decimal('0')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" title="(в Python v3.12)"><span class="pre">Decimal</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Decimal('0')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fee</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" title="(в Python v3.12)"><span class="pre">Decimal</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Decimal('0')</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.exchange_order.ExchangeOrder" title="Link to this definition">¶</a></dt>
+<dd><p>Ордер, отправляемый на биржу или получаемый с биржи. Используется для учета трейдов, в классе <a class="reference internal" href="#trading.models.position.Position" title="trading.models.position.Position"><code class="xref py py-class docutils literal notranslate"><span class="pre">Position</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.exchange_order.ExchangeOrder.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" title="(в Python v3.12)"><span class="pre">Decimal</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Decimal('0')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" title="(в Python v3.12)"><span class="pre">Decimal</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Decimal('0')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(в Python v3.12)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fee</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" title="(в Python v3.12)"><span class="pre">Decimal</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Decimal('0')</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.exchange_order.ExchangeOrder.__init__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trading.experts.exchange_order.ExchangeOrder.direction">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">direction</span></span><a class="headerlink" href="#trading.experts.exchange_order.ExchangeOrder.direction" title="Link to this definition">¶</a></dt>
+<dd><p>Направление ордера: buy/sell</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trading.experts.exchange_order.ExchangeOrder.fee">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">fee</span></span><a class="headerlink" href="#trading.experts.exchange_order.ExchangeOrder.fee" title="Link to this definition">¶</a></dt>
+<dd><p>Размер комиссии за исполнение ордера</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trading.experts.exchange_order.ExchangeOrder.is_empty">
+<span class="sig-name descname"><span class="pre">is_empty</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#trading.experts.exchange_order.ExchangeOrder.is_empty" title="Link to this definition">¶</a></dt>
+<dd><p>Возвращает True если ордер пустой</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trading.experts.exchange_order.ExchangeOrder.order_id">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">order_id</span></span><a class="headerlink" href="#trading.experts.exchange_order.ExchangeOrder.order_id" title="Link to this definition">¶</a></dt>
+<dd><p>Order_id полученный на бирже. Идентификатор ордера на бирже.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trading.experts.exchange_order.ExchangeOrder.rate">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">rate</span></span><a class="headerlink" href="#trading.experts.exchange_order.ExchangeOrder.rate" title="Link to this definition">¶</a></dt>
+<dd><p>Цена, по которой открывать ордер. order_rate == 0 - по текущей рыночной, иначе - лимитный ордер</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trading.experts.exchange_order.ExchangeOrder.size">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">size</span></span><a class="headerlink" href="#trading.experts.exchange_order.ExchangeOrder.size" title="Link to this definition">¶</a></dt>
+<dd><p>Размер ордера. order_size &lt; 0 - short, order_size &gt; 0 - long, order_size == 0 - позицию не открывать.</p>
+</dd></dl>
+
+</dd></dl>
+
+<p>#   :undoc-members:
+#   :special-members:
+#   :private-members:</p>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Оглавление</h3>
+          <p class="caption" role="heading"><span class="caption-text">Пример документации Experts</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Советники</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#trading.experts.base_expert.BaseExpert"><code class="docutils literal notranslate"><span class="pre">BaseExpert</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#trading.experts.base.Bar"><code class="docutils literal notranslate"><span class="pre">Bar</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#trading.experts.pump_dump.ExpPumpDump"><code class="docutils literal notranslate"><span class="pre">ExpPumpDump</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#trading.models.position.Position"><code class="docutils literal notranslate"><span class="pre">Position</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#trading.experts.exchange_order.ExchangeOrder"><code class="docutils literal notranslate"><span class="pre">ExchangeOrder</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Поиск</h3>
+            <form class="search" action="search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Искать" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="index.html" title="Welcome to cws’s documentation!"
+              >назад</a> |
+            <a href="py-modindex.html" title="Содержание модулей Python"
+              >модули</a> |
+            <a href="genindex.html" title="Алфавитный указатель"
+              >указатель</a>
+          </div>
+          <div role="note" aria-label="source link">
+              <br/>
+              <a href="_sources/experts.rst.txt"
+                rel="nofollow">Исходный текст</a>
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+    &#169; Авторские права 2023, svk.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

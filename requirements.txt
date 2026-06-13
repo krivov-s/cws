@@ -1,0 +1,33 @@
+# pyTelegramBotAPI
+django
+django-crum
+rich
+mysqlclient
+python-telegram-bot
+telebot
+ccxt
+redis
+websocket-client
+pandas
+pandas_ta
+openpyxl
+asgiref
+requests
+simplejson
+# pybit
+# django_pandas
+# rocketry
+# celery
+# wheel
+# django-bootstrap-v5
+# ccxt
+# mysql-connector-python
+# pybit
+# PyMySql
+# importlib_metadata
+
+# Для тестирования:
+keyboard
+
+# Для документирования
+sphinxcontrib‑django

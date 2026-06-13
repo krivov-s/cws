@@ -1,0 +1,4 @@
+#!/bin/bash
+cd /srv/cws/venv/ | { echo "Ошибка!"; exit 1; }
+source /srv/cws/venv/bin/activate
+python /srv/cws/manage.py query_quotes --interval=5

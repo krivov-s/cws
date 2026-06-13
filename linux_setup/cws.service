@@ -1,0 +1,12 @@
+[Unit]
+Description=CWS Crypto daemon
+After=multi-user.target
+
+[Service]
+User=cws
+Type=simple
+Restart=always
+ExecStart=/bin/bash /srv/cws/linux_setup/cws
+
+[Install]
+WantedBy=multi-user.target

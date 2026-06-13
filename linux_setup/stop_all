@@ -1,0 +1,7 @@
+#!/bin/bash
+sudo systemctl stop cws_watchdog
+sudo systemctl stop cws_bot
+sudo systemctl stop cws_redis_worker
+sudo systemctl stop cws_query_quotes
+sudo systemctl stop cws_price_scanner
+sudo systemctl stop cws_query_deals
